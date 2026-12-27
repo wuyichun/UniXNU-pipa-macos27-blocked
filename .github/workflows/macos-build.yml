@@ -634,16 +634,7 @@ jobs:
           KERNEL_MACHO="$WORK_DIR/kernel/kernel.macho"
           test -f "$KERNEL_MACHO"
           python3 "$DEVICE_DIR/scripts/seal-fileset-fips-hmacs.py" "$KERNEL_MACHO"
-          # Panic screen probe: copy the formatted panic message into boot_progress_panic_text and draw it
-          PANIC_FONT_DIR="$RUNNER_TEMP/panic-uefi/Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib"
-          mkdir -p "$PANIC_FONT_DIR"
-          PANIC_SCREEN_ARG=""
-          if curl -fsSL --connect-timeout 20 --retry 5 --retry-delay 3 "https://raw.githubusercontent.com/Project-Silicium/Mu-Silicium/main/Silicon/Silicium/SiliciumPkg/Library/FrameBufferSerialPortLib/Font.h" -o "$PANIC_FONT_DIR/Font.h"; then
-            PANIC_SCREEN_ARG="--panic-screen"
-          else
-            echo "Font.h download failed; continuing without panic screen"
-          fi
-          UNIXNU_UEFI="$RUNNER_TEMP/panic-uefi" python3 "$DEVICE_DIR/scripts/patch-xnu-entry-probe.py" "$KERNEL_MACHO" $PANIC_SCREEN_ARG --no-reset
+          # Optional panic-screen/entry-probe patch skipped: it needs Homebrew ld.lld (and Font.h), which this runner lacks.
           export UNIXNU_XNU_ARCH=arm64e
           export UNIXNU_IOS_VERSION=27.0
           KARGS="$(python3 - "$DEVICE_DIR/board.toml" "$OS_PROFILE" <<'PY'
