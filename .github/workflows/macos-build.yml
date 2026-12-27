@@ -381,12 +381,14 @@ jobs:
           rm -rf "$WORK_DIR/tree/drivers/Adreno740"
           cp -R unixnu-deps/Adreno740 "$WORK_DIR/tree/drivers/Adreno740"
           test -f "$WORK_DIR/tree/drivers/Adreno740/NativeAdrenoABI.h"
-          NATIVE_METAL_REV=677cdbbbf86035ee912ffb716b95d8339c5664fe
+          NATIVE_METAL_REV=9a01f212d686912724da5e1ec4c2145da3fc2e72
           rm -rf unixnu-deps/NativeMetal
           git clone --filter=blob:none --no-checkout https://github.com/UniXNU/NativeMetal.git unixnu-deps/NativeMetal
           git -C unixnu-deps/NativeMetal fetch --depth 1 origin "$NATIVE_METAL_REV"
           git -C unixnu-deps/NativeMetal checkout --detach FETCH_HEAD
           test -f unixnu-deps/NativeMetal/Cargo.toml
+          test -f device/patches/nativemetal/0001-a650-pipa-support.patch
+          git -C unixnu-deps/NativeMetal apply --verbose "$PWD/device/patches/nativemetal/0001-a650-pipa-support.patch"
           echo "NATIVE_METAL_DIR=$PWD/unixnu-deps/NativeMetal" >> "$GITHUB_ENV"
 
       - name: Pre-check XNU 12377 SW-PAC patch series context (arm64e diagnostics)
@@ -670,7 +672,7 @@ jobs:
         continue-on-error: true
         env:
           UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID || '0123456789abcdef' }}
-          UNIXNU_GPU_BACKEND: m2v
+          UNIXNU_GPU_BACKEND: native
         run: |
           set -euo pipefail
           UNIXNU_DIR="$PWD/unixnu-deps/UniXNU"
