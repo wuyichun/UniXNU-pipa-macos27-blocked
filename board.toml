@@ -376,7 +376,7 @@ kernel_args = [
   "dpu-ubwc=2",
   "ca-fb-8bit=1",
   "sw-pac-cs-relax=1",
-  "pipa-extra=1",
+  "pipa-extra=0",
 ]
 # 26C5035r QuartzCore 8-bit BGRA scanout fixup (dyld_shared_cache_arm64e.03); paired with
 # supportsExtendedXR10Formats=NO in NativeAdrenoMetalV2.mm to prevent 'b3a8'/XR10 fallback.
@@ -419,7 +419,7 @@ build = "26C5035r"
 gpu_addon = true
 data_seed_tool = "scripts/make-macos-data-seed.py"
 trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache", "Cryptex1,AppTrustCache"]
-skip_setup = false
+skip_setup = true
 # Sized for an 80 GiB `unixnu` multiboot partition (preserving HyperOS on 256 GB UFS)
 # or full 106.59 GiB `userdata`: OS (~10.9 GiB) + SystemOS (~2.4 GiB) + App (~0.05 GiB)
 # + 1 GiB log reserve + 60 GiB Data = ~74.5 GiB <= 80 GiB with safe clearance.
