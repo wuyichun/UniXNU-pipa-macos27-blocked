@@ -670,6 +670,7 @@ jobs:
         continue-on-error: true
         env:
           UNIXNU_UNIQUE_CHIP_ID: ${{ secrets.UNIXNU_UNIQUE_CHIP_ID || '0123456789abcdef' }}
+          UNIXNU_GPU_BACKEND: m2v
         run: |
           set -euo pipefail
           UNIXNU_DIR="$PWD/unixnu-deps/UniXNU"
